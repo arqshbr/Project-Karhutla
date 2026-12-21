@@ -7,6 +7,7 @@ Jalankan: python main.py
 """
 
 import os
+import webbrowser
 from pathlib import Path
 
 from algoritma import iterative_filter, run_recursive
@@ -22,6 +23,7 @@ from benchmark import (
     summarize,
 )
 from visualisasi import (
+    create_dashboard,
     print_benchmark_table,
     print_comparison_table,
     print_stress_table,
@@ -34,6 +36,10 @@ from visualisasi import (
 os.chdir(Path(__file__).resolve().parent)
 
 DATA_FILE = "hotspot_karhutla.csv"
+
+# Menyimpan hasil terakhir agar dashboard tidak perlu mengukur ulang
+last_run = {"cases": None, "threshold": None, "stress": None}
+
 
 # ---------------------------------------------------------------------------
 # INPUT
@@ -83,7 +89,8 @@ def show_main_menu():
     print("3. Tampilkan tabel perbandingan running time")
     print("4. Tampilkan grafik running time (terbaik/rata-rata/terburuk)")
     print("5. Stress test kedalaman rekursi")
-    print("6. Lihat informasi data")
+    print("6. Buat dashboard HTML")
+    print("7. Lihat informasi data")
     print("0. Keluar")
     print("-" * 58)
 
@@ -134,6 +141,9 @@ def benchmark_all_cases(data):
                                       f"benchmark_{key}.csv")
         png_path = save_case_graph(key, case_result)
         print(f"  Disimpan: {csv_path}, {png_path}")
+
+    last_run["cases"] = all_results
+    last_run["threshold"] = threshold
     return all_results
 
 
@@ -148,6 +158,28 @@ def menu_stress(data):
     limit, results = run_stress_test(data, threshold)
     print_stress_table(limit, results)
     print(f"Hasil disimpan sebagai: {save_stress_csv(results)}")
+    last_run["stress"] = (limit, results)
+
+
+def menu_dashboard(data):
+    if last_run["cases"] is None:
+        print("\nBelum ada hasil benchmark, jalankan benchmark dulu.")
+        benchmark_all_cases(data)
+    if last_run["stress"] is None:
+        print("\nMenjalankan stress test kedalaman rekursi...")
+        limit, results = run_stress_test(data, last_run["threshold"])
+        save_stress_csv(results)
+        last_run["stress"] = (limit, results)
+
+    limit, stress_results = last_run["stress"]
+    path = create_dashboard(last_run["cases"], limit, stress_results,
+                            summarize(data), last_run["threshold"])
+    print(f"\nDashboard berhasil dibuat: {path}")
+    try:
+        webbrowser.open(Path(path).as_uri())
+        print("Dashboard dibuka di browser.")
+    except Exception:
+        print("Buka file tersebut secara manual di browser.")
 
 
 def menu_info(data):
@@ -186,12 +218,13 @@ def main():
         "3": lambda: menu_table(data),
         "4": lambda: menu_graph(data),
         "5": lambda: menu_stress(data),
-        "6": lambda: menu_info(data),
+        "6": lambda: menu_dashboard(data),
+        "7": lambda: menu_info(data),
     }
 
     while True:
         show_main_menu()
-        choice = input("Pilih menu (0-6): ").strip()
+        choice = input("Pilih menu (0-7): ").strip()
 
         if choice == "0":
             print("Terima kasih. Program selesai.")
@@ -199,7 +232,7 @@ def main():
 
         action = actions.get(choice)
         if action is None:
-            print("Pilihan tidak tersedia. Silakan pilih menu 0-6.")
+            print("Pilihan tidak tersedia. Silakan pilih menu 0-7.")
             continue
         action()
 

@@ -15,11 +15,12 @@ hotspot-karhutla/
 │   ├── grafik_terbaik.png
 │   ├── grafik_rata_rata.png
 │   ├── grafik_terburuk.png
-│   └── stress_rekursif.csv
+│   ├── stress_rekursif.csv
+│   └── dashboard.html
 ├── .gitignore
 ├── algoritma.py                # algoritma iteratif & rekursif
 ├── benchmark.py                # data, pengukuran waktu, 3 kasus, stress test
-├── visualisasi.py              # tabel terminal & grafik matplotlib (PNG)
+├── visualisasi.py              # tabel terminal, grafik PNG, dashboard HTML
 ├── main.py                     # antarmuka utama (menu)
 ├── test_algoritma.py           # unit test
 ├── hotspot_karhutla.csv        # dataset contoh (10.000 baris)
@@ -55,7 +56,8 @@ Jika `hotspot_karhutla.csv` dihapus, program otomatis membuat dataset simulasi
 | 3 | Tabel perbandingan running time | tabel + validasi hasil sama |
 | 4 | Grafik running time (3 kasus) | `benchmark_*.csv`, `grafik_*.png` |
 | 5 | Stress test kedalaman rekursi | `stress_rekursif.csv` |
-| 6 | Informasi data | jumlah data & statistik confidence |
+| 6 | Dashboard HTML | `dashboard.html` (dibuka otomatis di browser) |
+| 7 | Informasi data | jumlah data & statistik confidence |
 
 ## Analisis algoritma
 
