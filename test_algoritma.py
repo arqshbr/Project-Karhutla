@@ -1,10 +1,3 @@
-"""
-test_algoritma.py
-Unit test untuk membuktikan kebenaran algoritma.
-
-Jalankan: python -m unittest test_algoritma.py -v
-"""
-
 import math
 import random
 import sys
@@ -25,7 +18,6 @@ def make_data(confidences):
 
 
 class TestKebenaranFilter(unittest.TestCase):
-    """Iteratif dan rekursif harus menghasilkan data yang sama persis."""
 
     def test_data_kosong(self):
         self.assertEqual(iterative_filter([], 50), [])
@@ -75,11 +67,10 @@ class TestKebenaranFilter(unittest.TestCase):
         rng = random.Random(7)
         data = make_data(rng.randint(0, 100) for _ in range(200))
         self.assertEqual(run_recursive_linear(data, 60),
-                         iterative_filter(data, 60))
+                        iterative_filter(data, 60))
 
 
 class TestKasusBenchmark(unittest.TestCase):
-    """Kasus terbaik/terburuk harus menghasilkan 0 dan n data lolos."""
 
     def setUp(self):
         rng = random.Random(1)
@@ -99,7 +90,6 @@ class TestKasusBenchmark(unittest.TestCase):
 
 
 class TestAnalisisKompleksitas(unittest.TestCase):
-    """Membuktikan klaim jumlah pemanggilan dan kedalaman rekursi."""
 
     def _hitung_pemanggilan_dan_kedalaman(self, n):
         import algoritma

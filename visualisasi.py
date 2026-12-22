@@ -1,8 +1,3 @@
-"""
-visualisasi.py
-Tabel di terminal, grafik matplotlib (PNG), dan dashboard HTML.
-"""
-
 import html
 import json
 import os
@@ -13,16 +8,14 @@ import matplotlib.pyplot as plt
 from algoritma import count_recursive_calls
 from benchmark import CASES, REPEAT, output_path
 
-COLOR_ITERATIF = "#257de0"   # biru
-COLOR_REKURSIF = "#f47230"   # oranye
+COLOR_ITERATIF = "#257de0"   
+COLOR_REKURSIF = "#f47230"   
 
 
-# ---------------------------------------------------------------------------
-# TABEL TERMINAL
-# ---------------------------------------------------------------------------
+
 def print_comparison_table(iterative_seconds, recursive_seconds,
-                           iterative_count, recursive_count,
-                           total, threshold):
+                          iterative_count, recursive_count,
+                          total, threshold):
     print("\n" + "=" * 76)
     print("                 TABEL PERBANDINGAN RUNNING TIME")
     print("=" * 76)
@@ -78,9 +71,6 @@ def print_stress_table(limit, results):
           "batas rekursi.")
 
 
-# ---------------------------------------------------------------------------
-# GRAFIK PNG
-# ---------------------------------------------------------------------------
 def _draw_case(ax, case_result, legend=True):
     results = case_result["hasil"]
     sizes = [row["input_size"] for row in results]
@@ -106,8 +96,8 @@ def save_case_graph(key, case_result):
     fig, ax = plt.subplots(figsize=(9, 5))
     _draw_case(ax, case_result)
     ax.set_title(f"Running Time — {case_result['judul']}\n"
-                 f"({case_result['keterangan']}, median dari {REPEAT} "
-                 "pengulangan)", fontsize=11)
+                f"({case_result['keterangan']}, median dari {REPEAT} "
+                "pengulangan)", fontsize=11)
     fig.tight_layout()
     path = output_path(f"grafik_{key}.png")
     fig.savefig(path, dpi=150)
@@ -118,21 +108,21 @@ def save_case_graph(key, case_result):
 def show_all_cases(all_results):
     """Menampilkan ketiga kasus berdampingan dalam satu jendela."""
     fig, axes = plt.subplots(1, len(all_results), figsize=(15, 5),
-                             sharey=True)
+                            sharey=True)
     y_max = max(max(row["iteratif_ms"], row["rekursif_ms"])
                 for case in all_results.values() for row in case["hasil"])
     for ax, case_result in zip(axes, all_results.values()):
         _draw_case(ax, case_result, legend=False)
         ax.set_title(f"{case_result['judul']}\n{case_result['keterangan']}",
-                     fontsize=10)
-    axes[0].set_ylim(0, y_max * 1.08)   # skala sama untuk ketiga panel
+                    fontsize=10)
+    axes[0].set_ylim(0, y_max * 1.08)   
     for ax in axes[1:]:
         ax.set_ylabel("")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False,
-               bbox_to_anchor=(0.5, 0.93))
+              bbox_to_anchor=(0.5, 0.93))
     fig.suptitle("Perbandingan Running Time Pengolahan Data Hotspot Karhutla",
-                 fontsize=12)
+                fontsize=12)
     fig.tight_layout(rect=(0, 0, 1, 0.88))
     print("Tutup jendela grafik untuk kembali ke menu aplikasi.")
     plt.show()
@@ -143,7 +133,7 @@ def show_all_cases(all_results):
 # DASHBOARD HTML
 # ---------------------------------------------------------------------------
 BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
-         "Agustus", "September", "Oktober", "November", "Desember"]
+        "Agustus", "September", "Oktober", "November", "Desember"]
 
 
 def _ribuan(n):
@@ -152,7 +142,7 @@ def _ribuan(n):
 
 
 def create_dashboard(all_results, stress_limit, stress_results, info,
-                     user_threshold, filename="dashboard.html"):
+                    user_threshold, filename="dashboard.html"):
     """Membuat dashboard HTML mandiri (tanpa internet) di folder output."""
     payload = {
         key: {
@@ -171,7 +161,7 @@ def create_dashboard(all_results, stress_limit, stress_results, info,
                         1 for r in all_results["rata_rata"]["hasil"]
                         if r["input_size"] >= 100))
     first_fail = next((r["input_size"] for r in stress_results
-                       if r["status_linear"] != "OK"), None)
+                      if r["status_linear"] != "OK"), None)
     max_dc_depth = max(r["kedalaman_dc"] for r in stress_results)
 
     stress_rows = "".join(
@@ -190,7 +180,7 @@ def create_dashboard(all_results, stress_limit, stress_results, info,
     replacements = {
         "__DATA__": json.dumps(payload),
         "__WAKTU__": f"{now.day} {BULAN[now.month - 1]} {now.year}, "
-                     f"{now:%H:%M}",
+                    f"{now:%H:%M}",
         "__JUMLAH__": _ribuan(info["jumlah"]),
         "__THRESHOLD__": f"{user_threshold:g}",
         "__NMAX__": _ribuan(n_max),

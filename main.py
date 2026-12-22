@@ -1,11 +1,3 @@
-"""
-main.py
-KARHUTLA HOTSPOT ANALYZER — antarmuka utama (menu).
-Analisis Perbandingan Kompleksitas Algoritma Iteratif dan Rekursif.
-
-Jalankan: python main.py
-"""
-
 import os
 import webbrowser
 from pathlib import Path
@@ -31,19 +23,14 @@ from visualisasi import (
     show_all_cases,
 )
 
-# Jalankan relatif terhadap folder file ini, agar CSV & folder output
-# selalu ditemukan walaupun terminal dibuka di folder lain.
+
 os.chdir(Path(__file__).resolve().parent)
 
 DATA_FILE = "hotspot_karhutla.csv"
 
-# Menyimpan hasil terakhir agar dashboard tidak perlu mengukur ulang
 last_run = {"cases": None, "threshold": None, "stress": None}
 
 
-# ---------------------------------------------------------------------------
-# INPUT
-# ---------------------------------------------------------------------------
 def ask_int(prompt, low, high):
     """Meminta bilangan bulat dalam rentang [low, high]; ulangi jika salah."""
     while True:
