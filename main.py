@@ -63,9 +63,6 @@ def ask_parameters(data):
     return data[:input_size], threshold
 
 
-# ---------------------------------------------------------------------------
-# MENU
-# ---------------------------------------------------------------------------
 def show_main_menu():
     print("\n" + "=" * 58)
     print("             KARHUTLA HOTSPOT ANALYZER")
