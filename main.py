@@ -100,9 +100,9 @@ def menu_single(name, function, data):
     result = function(subset, threshold)
     elapsed = measure_time(function, subset, threshold)
     print(f"\nAlgoritma {name} menemukan {len(result)} dari "
-          f"{len(subset)} hotspot dengan confidence ≥ {threshold:g}.")
+        f"{len(subset)} hotspot dengan confidence ≥ {threshold:g}.")
     print(f"Running time: {elapsed * 1000:.6f} ms "
-          f"(median dari {REPEAT} pengulangan)")
+        f"(median dari {REPEAT} pengulangan)")
     if result:
         print("Contoh hasil:", result[0])
 
@@ -122,8 +122,8 @@ def menu_table(data):
         len(subset), threshold,
     )
     print("Validasi hasil     :",
-          "SAMA (kedua algoritma menghasilkan data identik)"
-          if iterative_result == recursive_result else "BERBEDA")
+        "SAMA (kedua algoritma menghasilkan data identik)"
+        if iterative_result == recursive_result else "BERBEDA")
 
 
 def benchmark_all_cases(data):
@@ -138,7 +138,7 @@ def benchmark_all_cases(data):
             case_result["hasil"],
         )
         csv_path = save_benchmark_csv(case_result["hasil"],
-                                      f"benchmark_{key}.csv")
+                                    f"benchmark_{key}.csv")
         png_path = save_case_graph(key, case_result)
         print(f"  Disimpan: {csv_path}, {png_path}")
 
